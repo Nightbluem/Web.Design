@@ -1,26 +1,31 @@
-# Firma Adı BIM web sitesi: "Pafta seti"
+# Firma Adı BIM — kurumsal web sitesi
 
-Site bir BIM çizim seti gibi tasarlandı: her sayfa bir pafta (A-000 Kapak, A-100 Hizmetler, A-200 Projeler, A-210 Proje detay, A-300 Hakkımızda, A-900 İletişim).
-Statik bir site olduğu için derleme gerekmez. Klasörü olduğu gibi Netlify, Cloudflare Pages, GitHub Pages ya da cPanel'e yükleyin.
+BIM danışmanlık hizmetlerini sade bir yapıda anlatan, Türkçe ve İngilizce statik site.
 
-## Dosyalar
-- `*.html`: Sayfalar (TR/EN)
-- `assets/style.css`: Tasarım sistemi (açık/koyu tema)
-- `assets/model.js`: Kendini kuran izometrik bina modeli (canvas)
-- `assets/site.js`: Dil, menü, görünürlük animasyonları
-- `assets/logo.svg`, `assets/logo.png`: Logo
+Yayın: https://nightbluem.github.io/Web.Design/
 
-## Yayından önce değiştirilecekler
-- "Firma Adı" ve `firmaadi.com` alan adı (sayfa başlıkları, canonical, sitemap, robots)
-- İletişim bilgileri, rakamlar, projeler, ofisler (örnek olarak işaretli)
-- İletişim formu şu an mesaj göndermiyor; Formspree ya da Netlify Forms gibi bir servise bağlanmalı.
+## İçerik ve düzen
 
-## Sade sürüm
+- Ana sayfa: kısa tanıtım, üç hizmet grubu, hedef kitle ve çalışma süreci.
+- Hizmetler: altı hizmet için kapsam, teslimler, hedef kullanıcı ve kısa sorular.
+- Uygulamalar: gerçek referans olarak sunulmayan üç örnek senaryo.
+- Yaklaşımımız: çalışma ilkeleri ve standartların sade açıklamaları.
+- İletişim: cihazda hazırlanan, kopyalanabilen ve indirilebilen proje özeti.
 
-Özel nişangâh imleci, koordinat çizgileri ve sayfa geçiş perdesi kaldırıldı. Arka plan ızgarası, kenar cetvelleri ve sabit antet sadeleştirildi; başlıklar küçültüldü ve menü basitleştirildi. Türkçe/İngilizce seçenekleri ve model etkileşimleri korundu.
+## Düzenleme ve derleme
 
-GitHub Pages yayını: https://nightbluem.github.io/Web.Design/
+Python 3 dışında bir bağımlılık gerekmez.
 
-Kaynakları derlemek için `python source/build.py` çalıştırın ve `source/out/deploy/` içeriğini depo köküne kopyalayın.
+1. Firma adı ve iletişim bilgilerini `source/site.json` içinde düzenleyin.
+2. Sayfa içeriklerini `source/src/`, tasarım ve davranışı `source/assets/` içinde düzenleyin.
+3. `python source/build.py` çalıştırın.
+4. `source/out/deploy/` içeriğini depo köküne kopyalayın.
+5. Değişiklikler `Web_BIM` dalına ulaştığında mevcut GitHub Pages yayını tetiklenir.
 
-GitHub Pages yayın kaynağı: `Web_BIM` dalı, depo kökü (`/`). Bu dala gönderilen değişiklikler GitHub Pages tarafından yayımlanır.
+Kök dizindeki HTML ve assets dosyaları yayıma hazır çıktılardır. Eski sayfa adresleri korunur. Proje özeti formu sunucuya veri göndermez ve proje bilgilerini tarayıcı depolamasında saklamaz. E-posta eklenirse kullanıcı kendi e-posta uygulamasıyla özeti paylaşabilir.
+
+## Araştırma temeli
+
+28 Kasım 2026 tarihinde Okana, BIM One, ENG, DBM Vircon ve Turner & Townsend'in resmî hizmet, uygulama ve şirket sayfaları incelendi. Kaynaklar, gözlemler ve hangi kararların tasarıma aktarıldığı `research/bim-benchmark.json` içinde kayıtlıdır. Metin, görsel, müşteri veya başarı iddiaları bu şirketlerden kopyalanmadı.
+
+Gerçek firma adı, iletişim bilgileri ve doğrulanmış proje referansları kullanıcı tarafından sağlanmalıdır. Mevcut uygulama senaryoları müşteri projesi değildir.

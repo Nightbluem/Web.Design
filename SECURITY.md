@@ -3,10 +3,9 @@
 Bu site statik bir sitedir: sunucu tarafında kod, veritabanı ya da kullanıcı hesabı yoktur. Saldırı yüzeyi bu yüzden çok küçüktür.
 
 ## Sitede alınan önlemler
-- **İçerik Güvenlik Politikası (CSP):** Her sayfada yalnızca sitenin kendi dosyaları ve Google Fonts yüklenebilir. Sayfaya sonradan sokulmaya çalışılan script'ler tarayıcı tarafından engellenir (her sayfanın kendi script'i SHA-256 özetiyle izinlidir).
-- **Çerçeve koruması:** Site başka bir sitenin içine (iframe) gömülürse kendi penceresine geçer (clickjacking'e karşı).
+- **İçerik Güvenlik Politikası (CSP):** Her sayfada yalnızca sitenin kendi dosyaları ve Google Fonts yüklenebilir. Sayfaya sonradan sokulmaya çalışılan script'ler tarayıcı tarafından engellenir (satır içi JavaScript kullanılmaz; yalnızca assets/site.js yüklenir).
 - **Referrer politikası:** Başka sitelere giderken yalnızca alan adı paylaşılır, tam adres paylaşılmaz.
-- **Form:** İletişim formu şu an hiçbir yere veri göndermez; alan uzunlukları sınırlıdır. Kullanıcı girdisi sayfaya HTML olarak yazılmaz.
+- **Proje özeti:** Form girdileri yalnızca sayfada işlenir; otomatik gönderim veya kalıcı kayıt yapılmaz. Alan uzunlukları sınırlıdır. Özet `textContent` ile gösterilir; kopyalama ve dosya indirme kullanıcı eylemiyle yapılır. İletişim e-postası eklenirse paylaşım kullanıcının e-posta uygulamasında açılır.
 - **Üçüncü taraf script yok:** Analitik, reklam ya da dış JavaScript kütüphanesi kullanılmıyor.
 - **HTTPS:** GitHub Pages siteyi yalnızca HTTPS ile sunar; `upgrade-insecure-requests` ile karışık içerik engellenir.
 - **security.txt:** Güvenlik açığı bildirimleri için `/.well-known/security.txt`.
