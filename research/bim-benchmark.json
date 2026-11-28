@@ -1,0 +1,81 @@
+{
+  "reviewed_on": "2026-11-28",
+  "scope": "International BIM consultancy website positioning, navigation, service information, case study structure and enquiry journey. Content review, not a visual usability study.",
+  "companies": [
+    {
+      "company": "Okana (formerly BIM Academy)",
+      "sources": [
+        "https://www.okana.global/",
+        "https://www.okana.global/expertise/",
+        "https://www.okana.global/about/",
+        "https://www.okana.global/case-studies/sydney-opera-house/"
+      ],
+      "observed": "Expertise is organised around Strategy, Digital and Training. It connects capabilities to case studies and ongoing organisational capability. The About page explains the 2024 BIM Academy and Ryder Alliance transition.",
+      "applied": "Group the existing six services into three areas; explain the process and team capability rather than increasing the number of technical tools.",
+      "not_copied": "Brand language, photography, client references, global presence and performance claims."
+    },
+    {
+      "company": "BIM One",
+      "sources": [
+        "https://bimone.com/en/",
+        "https://bimone.com/en/all-services/",
+        "https://bimone.com/en/projects/",
+        "https://bimone.com/en/project/chu-nch/"
+      ],
+      "observed": "Navigation includes architects, engineers, contractors and owners. Service descriptions explain deliverables. The CHU case study distinguishes project context, client, consultant role, phases and responsibilities.",
+      "applied": "A short audience section; service pages with deliverables and intended users; application examples with context, need, scope and outputs.",
+      "not_copied": "Real projects, client names, locations, budgets and delivery results. Existing fictional projects are explicitly labelled illustrative."
+    },
+    {
+      "company": "ENG",
+      "sources": [
+        "https://engbim.com/",
+        "https://engbim.com/solutions-for/",
+        "https://engbim.com/case-studies/"
+      ],
+      "observed": "Positioning is tied to construction delivery, service specialism and different stakeholder needs. Quote/contact actions are prominent and case studies describe specific problems and results. Its large service menu is suitable for a broad portfolio but would be excessive here.",
+      "applied": "State what BIM support is available at the top; use one consistent project enquiry action; describe business needs before tools.",
+      "not_copied": "Mega-menu, company size, outcome percentages and customer proof."
+    },
+    {
+      "company": "DBM Vircon",
+      "sources": [
+        "https://www.dbmvircon.com/digital-engineering/",
+        "https://www.dbmvircon.com/projects/perth-childrens-hospital/"
+      ],
+      "observed": "Digital Engineering is linked to design, construction and asset management. Advisory, digital project management, asset information and data analytics are differentiated. Featured projects and a discovery-session action sit next to the service description.",
+      "applied": "Explain information management and handover usability; make starting conditions and deliverables clear; keep a consistent next step.",
+      "not_copied": "Client imagery, project evidence, scale and financial claims."
+    },
+    {
+      "company": "Turner & Townsend",
+      "sources": [
+        "https://www.turnerandtownsend.com/en-us/what-we-do/services/digital/"
+      ],
+      "observed": "The Digital service page connects governance, information, technology and capability building to project delivery. It also provides a named service contact. This is a multidisciplinary firm rather than a pure BIM production bureau.",
+      "applied": "Describe BIM as people, process and usable information; make contact access clear when verified company details are available.",
+      "not_copied": "Named contacts, proprietary platforms, datasets and measurable performance claims."
+    }
+  ],
+  "audit_of_previous_site": [
+    "The home page mixed marketing, interactive technical demonstrations and sample success counters.",
+    "The previous shared menu contained all service and application subpages, making the hierarchy hard to scan.",
+    "Fourteen pages contained about 1.4 MB of HTML, including repeated large inline illustrations and page-specific controls.",
+    "Company name, direct contacts, offices, statistics and project examples were placeholders rather than verified company evidence."
+  ],
+  "implementation_decisions": [
+    "Keep all 14 established URLs and publish through the existing GitHub Pages Web_BIM branch.",
+    "Replace the full-screen page-register menu with a compact desktop navigation and accessible mobile disclosure.",
+    "Organise six services under Strategy & information management, Modelling & coordination, and Automation & team development.",
+    "Replace automatic technical animation, model controls, fake counters and decorative technical labels with one original static illustrative building image.",
+    "Keep bilingual content and make language selection persistent when storage is available.",
+    "Make applications transparently illustrative and remove unverified statistics, offices, certifications and non-functional social links.",
+    "Use a browser-local brief generator with explicit copy/download actions rather than claiming an unconfigured form has sent an email.",
+    "Keep company identity, contact information and canonical hosting URL in source/site.json for straightforward maintenance."
+  ],
+  "limitations": [
+    "Findings concern publicly available website content and information architecture, not conversion analytics or a user study.",
+    "No claim of model retraining or permanent learning is made.",
+    "Verified company identity, contacts and completed project references are still needed to replace placeholders."
+  ]
+}
