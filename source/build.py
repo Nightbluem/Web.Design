@@ -27,7 +27,7 @@ def header(meta):
 def footer(page):
     suffix = "" if page.stem == "index" else page.name
     links=''.join(f'<a href="{href}">{T(tr,en)}</a>' for href,tr,en,_ in NAV)
-    return f'''<footer class="site-footer"><div class="container"><div class="footer-top"><div>{brand()}<p>{T('Doğru bilgi. Birlikte çalışan ekipler.','Clear information. Connected teams.')}</p></div><nav aria-label="Alt menü / Footer navigation">{links}<a href="iletisim.html">{T('İletişim','Contact')}</a></nav></div><div class="footer-bottom"><nav aria-label="Tasarım alternatifleri / Design alternatives"><a href="Alt_01/{suffix}">Alt_01</a> · <a href="Alt_02/{suffix}">Alt_02</a></nav><span>© 2026 {escape(CONFIG['name'])}</span><span>{T('BIM stratejisi · Modelleme · Koordinasyon','BIM strategy · Modelling · Coordination')}</span></div></div></footer>'''
+    return f'''<footer class="site-footer"><div class="container"><div class="footer-top"><div>{brand()}<p>{T('Doğru bilgi. Birlikte çalışan ekipler.','Clear information. Connected teams.')}</p></div><nav aria-label="Alt menü / Footer navigation">{links}<a href="iletisim.html">{T('İletişim','Contact')}</a></nav></div><div class="footer-bottom"><nav aria-label="Tasarım alternatifleri / Design alternatives"><a href="Alt_01/{suffix}">Alt_01</a> · <a href="Alt_02/{suffix}">Alt_02</a> · <a href="Alt_03/{suffix}">Alt_03</a></nav><span>© 2026 {escape(CONFIG['name'])}</span><span>{T('BIM stratejisi · Modelleme · Koordinasyon','BIM strategy · Modelling · Coordination')}</span></div></div></footer>'''
 
 def render(path):
     source=path.read_text()
