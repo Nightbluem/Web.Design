@@ -24,9 +24,10 @@ def header(meta):
 <nav id="main-nav" class="main-nav" aria-label="Ana menü / Main navigation">{nav}<a class="mobile-contact" href="iletisim.html">{T('İletişim','Contact')}</a></nav>
 <div class="header-actions"><div class="language" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" aria-pressed="true">TR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="button button-small" href="iletisim.html">{T('Projenizi anlatın','Tell us about your project')}</a></div></div></header>'''
 
-def footer():
+def footer(page):
+    suffix = "" if page.stem == "index" else page.name
     links=''.join(f'<a href="{href}">{T(tr,en)}</a>' for href,tr,en,_ in NAV)
-    return f'''<footer class="site-footer"><div class="container"><div class="footer-top"><div>{brand()}<p>{T('Doğru bilgi. Birlikte çalışan ekipler.','Clear information. Connected teams.')}</p></div><nav aria-label="Alt menü / Footer navigation">{links}<a href="iletisim.html">{T('İletişim','Contact')}</a></nav></div><div class="footer-bottom"><span>© 2026 {escape(CONFIG['name'])}</span><span>{T('BIM stratejisi · Modelleme · Koordinasyon','BIM strategy · Modelling · Coordination')}</span></div></div></footer>'''
+    return f'''<footer class="site-footer"><div class="container"><div class="footer-top"><div>{brand()}<p>{T('Doğru bilgi. Birlikte çalışan ekipler.','Clear information. Connected teams.')}</p></div><nav aria-label="Alt menü / Footer navigation">{links}<a href="iletisim.html">{T('İletişim','Contact')}</a></nav></div><div class="footer-bottom"><nav aria-label="Tasarım alternatifleri / Design alternatives"><a href="Alt_01/{suffix}">Alt_01</a> · <a href="Alt_02/{suffix}">Alt_02</a></nav><span>© 2026 {escape(CONFIG['name'])}</span><span>{T('BIM stratejisi · Modelleme · Koordinasyon','BIM strategy · Modelling · Coordination')}</span></div></div></footer>'''
 
 def render(path):
     source=path.read_text()
@@ -55,7 +56,7 @@ def render(path):
 <title>{escape(meta['title'])}</title><meta name="description" content="{escape(meta['desc'])}">
 <meta property="og:type" content="website"><meta property="og:title" content="{escape(meta['title'])}"><meta property="og:description" content="{escape(meta['desc'])}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{URL}/assets/logo.png"><link rel="canonical" href="{canonical}">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js" defer></script></head><body>{header(meta)}{main}{footer()}</body></html>'''
+<script src="assets/site.js" defer></script></head><body>{header(meta)}{main}{footer(path)}</body></html>'''
 
 def build():
     OUT.mkdir(parents=True,exist_ok=True)
